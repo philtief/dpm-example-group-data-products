@@ -1,0 +1,55 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: product-output_port
+name: New output port
+version: 1.0.0
+status: draft
+description:
+  purpose: Describe what this output port provides.
+  usage: Approved internal analysis by authorised reader groups.
+  limitations: Review the scope and refresh expectations before use.
+team:
+  name: product_owner_group
+servers:
+- server: prod
+  type: databricks
+  catalog: product_catalog
+  schema: product_schema
+  environment: prod
+schema:
+- name: output_port
+  physicalType: table
+  properties:
+  - name: record_id
+    logicalType: string
+    description: Unique record identifier.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-001/v1
+      description: Core record identifier
+  - name: reporting_date
+    logicalType: date
+    description: Business date of the observation.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-002/v1
+      description: Reporting date
+  - name: bu_code
+    logicalType: string
+    description: Contributing business unit.
+    classification: internal
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-003/v1
+      description: Business unit code
+  quality:
+  - id: required_fields
+    dimension: completeness
+    type: library
+    metric: nullValues
+    mustBe: 0
+    description: Required fields must be present.

@@ -1,0 +1,7 @@
+id: brand_awareness
+bu: BU-A
+version: 1.3.0
+source:
+  repository: dpm-example-bu-a-data-products
+  path: products/brand_awareness/odps.yaml
+  commit: 70e97eae53f0089b43af17ca3da8812a7e62c9f2

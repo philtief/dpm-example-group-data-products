@@ -1,0 +1,12 @@
+name: Contract CI
+'on':
+  pull_request: {}
+  push:
+    branches:
+    - main
+permissions:
+  contents: read
+jobs:
+  contracts:
+    uses: philtief/dpm-example-group-data-products/.github/workflows/contract-ci.yml@main
+    secrets: inherit

@@ -1,0 +1,140 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: people_exposure_group
+name: People, group exposure
+version: 1.0.0
+status: active
+type: aggregate
+domain: E1
+tenant: GROUP
+description:
+  purpose: Harmonized people assets owned by the global domain.
+  usage: Group reporting across the contracted BU contributions.
+  limitations: Missing and late BU deliveries remain visible. Invented sample data.
+team:
+  name: global_people_domain_owners
+  members:
+  - username: global_people_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#global-people'
+  url: https://chat.example/channels/global-people
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: views
+  version: 1.0.0
+  contractId: people_exposure_group-data
+  customProperties:
+  - property: portKind
+    value: view
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: global_people.people_exposure_group.data
+    vendor: data-marketplace
+  - property: securable
+    value: global_people.people_exposure_group.data
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  inputContracts:
+  - id: people_exposure_group-bu-i-part
+    version: 1.0.0
+  - id: people_exposure_group-bu-j-part
+    version: 1.0.0
+  - id: people_exposure_group-bu-k-part
+    version: 1.0.0
+  - id: people_exposure_group-bu-l-part
+    version: 1.0.0
+  - id: people_exposure_group-bu-a-part
+    version: 1.0.0
+  - id: people_exposure_group-bu-b-part
+    version: 1.0.0
+  - id: people_exposure_group-bu-c-part
+    version: 1.0.0
+- id: kpis
+  name: KPIs
+  type: metricViews
+  version: 1.0.0
+  contractId: people_exposure_group-kpis
+  customProperties:
+  - property: portKind
+    value: metric_view
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: global_people.people_exposure_group.kpis
+    vendor: data-marketplace
+  - property: securable
+    value: global_people.people_exposure_group.kpis
+    vendor: data-marketplace
+  - property: suffix
+    value: k1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  inputContracts:
+  - id: people_exposure_group-bu-i-part
+    version: 1.0.0
+  - id: people_exposure_group-bu-j-part
+    version: 1.0.0
+  - id: people_exposure_group-bu-k-part
+    version: 1.0.0
+  - id: people_exposure_group-bu-l-part
+    version: 1.0.0
+  - id: people_exposure_group-bu-a-part
+    version: 1.0.0
+  - id: people_exposure_group-bu-b-part
+    version: 1.0.0
+  - id: people_exposure_group-bu-c-part
+    version: 1.0.0
+inputPorts:
+- name: market_segments
+  version: 1.0.0
+  contractId: people_exposure_group-bu-i-part
+- name: assistance_requests
+  version: 1.0.0
+  contractId: people_exposure_group-bu-j-part
+- name: digital_conversion
+  version: 1.0.0
+  contractId: people_exposure_group-bu-k-part
+- name: claims_closure_events
+  version: 1.0.0
+  contractId: people_exposure_group-bu-l-part
+- name: brand_awareness
+  version: 1.0.0
+  contractId: people_exposure_group-bu-a-part
+- name: assistance_outcomes
+  version: 1.0.0
+  contractId: people_exposure_group-bu-b-part
+- name: customer_360_marketing
+  version: 1.0.0
+  contractId: people_exposure_group-bu-c-part
+customProperties:
+- property: runAs
+  value: sp_people_exposure_group
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - all_account_users
+  vendor: data-marketplace

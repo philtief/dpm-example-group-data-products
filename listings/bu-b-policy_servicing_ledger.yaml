@@ -1,0 +1,7 @@
+id: policy_servicing_ledger
+bu: BU-B
+version: 1.3.0
+source:
+  repository: dpm-example-bu-b-data-products
+  path: products/policy_servicing_ledger/odps.yaml
+  commit: e6335f0005a00a683609b3a6a0b104ca7be68e42

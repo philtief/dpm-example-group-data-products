@@ -1,0 +1,140 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: customer_insights_group
+name: Customer, group insights
+version: 1.0.0
+status: active
+type: aggregate
+domain: A1
+tenant: GROUP
+description:
+  purpose: Harmonized customer assets owned by the global domain.
+  usage: Group reporting across the contracted BU contributions.
+  limitations: Missing and late BU deliveries remain visible. Invented sample data.
+team:
+  name: global_customer_domain_owners
+  members:
+  - username: global_customer_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#global-customer'
+  url: https://chat.example/channels/global-customer
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: views
+  version: 1.0.0
+  contractId: customer_insights_group-data
+  customProperties:
+  - property: portKind
+    value: view
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: global_customer.customer_insights_group.data
+    vendor: data-marketplace
+  - property: securable
+    value: global_customer.customer_insights_group.data
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  inputContracts:
+  - id: customer_insights_group-bu-a-part
+    version: 1.0.0
+  - id: customer_insights_group-bu-b-part
+    version: 1.0.0
+  - id: customer_insights_group-bu-c-part
+    version: 1.0.0
+  - id: customer_insights_group-bu-d-part
+    version: 1.0.0
+  - id: customer_insights_group-bu-e-part
+    version: 1.0.0
+  - id: customer_insights_group-bu-f-part
+    version: 1.0.0
+  - id: customer_insights_group-bu-g-part
+    version: 1.0.0
+- id: kpis
+  name: KPIs
+  type: metricViews
+  version: 1.0.0
+  contractId: customer_insights_group-kpis
+  customProperties:
+  - property: portKind
+    value: metric_view
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: global_customer.customer_insights_group.kpis
+    vendor: data-marketplace
+  - property: securable
+    value: global_customer.customer_insights_group.kpis
+    vendor: data-marketplace
+  - property: suffix
+    value: k1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  inputContracts:
+  - id: customer_insights_group-bu-a-part
+    version: 1.0.0
+  - id: customer_insights_group-bu-b-part
+    version: 1.0.0
+  - id: customer_insights_group-bu-c-part
+    version: 1.0.0
+  - id: customer_insights_group-bu-d-part
+    version: 1.0.0
+  - id: customer_insights_group-bu-e-part
+    version: 1.0.0
+  - id: customer_insights_group-bu-f-part
+    version: 1.0.0
+  - id: customer_insights_group-bu-g-part
+    version: 1.0.0
+inputPorts:
+- name: brand_awareness
+  version: 1.0.0
+  contractId: customer_insights_group-bu-a-part
+- name: assistance_outcomes
+  version: 1.0.0
+  contractId: customer_insights_group-bu-b-part
+- name: customer_360_marketing
+  version: 1.0.0
+  contractId: customer_insights_group-bu-c-part
+- name: service_interactions
+  version: 1.0.0
+  contractId: customer_insights_group-bu-d-part
+- name: campaign_response
+  version: 1.0.0
+  contractId: customer_insights_group-bu-e-part
+- name: partner_onboarding
+  version: 1.0.0
+  contractId: customer_insights_group-bu-f-part
+- name: channel_performance
+  version: 1.0.0
+  contractId: customer_insights_group-bu-g-part
+customProperties:
+- property: runAs
+  value: sp_customer_insights_group
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - all_account_users
+  vendor: data-marketplace

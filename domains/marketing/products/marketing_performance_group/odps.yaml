@@ -1,0 +1,147 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: marketing_performance_group
+name: Marketing, group performance
+version: 1.0.0
+status: active
+type: aggregate
+domain: A2
+tenant: GROUP
+description:
+  purpose: Harmonized marketing assets owned by the global domain.
+  usage: Group reporting across the contracted BU contributions.
+  limitations: Missing and late BU deliveries remain visible. Invented sample data.
+team:
+  name: global_marketing_domain_owners
+  members:
+  - username: global_marketing_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#global-marketing'
+  url: https://chat.example/channels/global-marketing
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: views
+  version: 1.0.0
+  contractId: marketing_performance_group-data
+  customProperties:
+  - property: portKind
+    value: view
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: global_marketing.marketing_performance_group.data
+    vendor: data-marketplace
+  - property: securable
+    value: global_marketing.marketing_performance_group.data
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  inputContracts:
+  - id: marketing_performance_group-bu-b-part
+    version: 1.0.0
+  - id: marketing_performance_group-bu-c-part
+    version: 1.0.0
+  - id: marketing_performance_group-bu-d-part
+    version: 1.0.0
+  - id: marketing_performance_group-bu-e-part
+    version: 1.0.0
+  - id: marketing_performance_group-bu-f-part
+    version: 1.0.0
+  - id: marketing_performance_group-bu-g-part
+    version: 1.0.0
+  - id: marketing_performance_group-bu-h-part
+    version: 1.0.0
+  - id: marketing_performance_group-bu-i-part
+    version: 1.0.0
+- id: kpis
+  name: KPIs
+  type: metricViews
+  version: 1.0.0
+  contractId: marketing_performance_group-kpis
+  customProperties:
+  - property: portKind
+    value: metric_view
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: global_marketing.marketing_performance_group.kpis
+    vendor: data-marketplace
+  - property: securable
+    value: global_marketing.marketing_performance_group.kpis
+    vendor: data-marketplace
+  - property: suffix
+    value: k1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  inputContracts:
+  - id: marketing_performance_group-bu-b-part
+    version: 1.0.0
+  - id: marketing_performance_group-bu-c-part
+    version: 1.0.0
+  - id: marketing_performance_group-bu-d-part
+    version: 1.0.0
+  - id: marketing_performance_group-bu-e-part
+    version: 1.0.0
+  - id: marketing_performance_group-bu-f-part
+    version: 1.0.0
+  - id: marketing_performance_group-bu-g-part
+    version: 1.0.0
+  - id: marketing_performance_group-bu-h-part
+    version: 1.0.0
+  - id: marketing_performance_group-bu-i-part
+    version: 1.0.0
+inputPorts:
+- name: broker_portfolio
+  version: 1.0.0
+  contractId: marketing_performance_group-bu-b-part
+- name: customer_360_marketing
+  version: 1.0.0
+  contractId: marketing_performance_group-bu-c-part
+- name: claimant_communications
+  version: 1.0.0
+  contractId: marketing_performance_group-bu-d-part
+- name: campaign_response
+  version: 1.0.0
+  contractId: marketing_performance_group-bu-e-part
+- name: partner_onboarding
+  version: 1.0.0
+  contractId: marketing_performance_group-bu-f-part
+- name: channel_performance
+  version: 1.0.0
+  contractId: marketing_performance_group-bu-g-part
+- name: claims_allocation
+  version: 1.0.0
+  contractId: marketing_performance_group-bu-h-part
+- name: market_segments
+  version: 1.0.0
+  contractId: marketing_performance_group-bu-i-part
+customProperties:
+- property: runAs
+  value: sp_marketing_performance_group
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - all_account_users
+  vendor: data-marketplace

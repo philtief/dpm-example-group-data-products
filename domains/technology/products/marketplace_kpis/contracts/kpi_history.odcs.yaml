@@ -1,0 +1,149 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: marketplace_kpis-kpi_history
+version: 1.0.0
+status: active
+name: KPI history
+description:
+  usage: Use for weekly marketplace KPI trend and audit reporting.
+team:
+  name: group_data_office
+servers:
+- server: prod
+  type: databricks
+  catalog: dpm_examples
+  schema: marketplace_kpis
+  environment: prod
+schema:
+- name: kpi_history
+  properties:
+  - name: week
+    logicalType: date
+    description: ISO Monday starting the reporting week.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0001/v1
+      description: KPI reporting week start date
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: week must not be null.
+  - name: bu
+    logicalType: string
+    description: Business unit code or GROUP.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0002/v1
+      description: KPI business unit code
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: bu must not be null.
+  - name: region
+    logicalType: string
+    description: Operating region.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0003/v1
+      description: KPI operating region
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: region must not be null.
+  - name: domain
+    logicalType: string
+    description: Domain hall code.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0004/v1
+      description: KPI domain hall code
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: domain must not be null.
+  - name: kpi_id
+    logicalType: string
+    description: Stable KPI identifier.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0005/v1
+      description: Listed data products count
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: kpi_id must not be null.
+  - name: kpi_value
+    logicalType: number
+    description: Measured KPI value for the reporting grain.
+    classification: internal
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0006/v1
+      description: Output ports under validated ODCS contract share
+  quality:
+  - id: accuracy
+    dimension: accuracy
+    type: library
+    metric: invalidValues
+    mustBe: 0
+    description: Published values must pass schema validation.
+  - id: completeness
+    dimension: completeness
+    type: library
+    metric: nullValues
+    mustBe: 0
+    description: Required fields must not be null.
+  - id: conformity
+    dimension: conformity
+    type: library
+    metric: invalidValues
+    mustBe: 0
+    description: Values must conform to documented formats.
+  - id: consistency
+    dimension: consistency
+    type: library
+    metric: missingValues
+    mustBe: 0
+    description: Cross-field references must remain consistent.
+  - id: coverage
+    dimension: coverage
+    type: library
+    metric: rowCount
+    mustBeGreaterThan: 0
+    description: Published dataset must not be empty.
+  - id: timeliness
+    dimension: timeliness
+    type: library
+    metric: rowCount
+    mustBeGreaterOrEqualTo: 1
+    description: Daily refresh must publish current records within SLA.
+  - id: uniqueness
+    dimension: uniqueness
+    type: library
+    metric: duplicateValues
+    mustBe: 0
+    description: Primary identifiers must be unique.
+slaProperties:
+- property: freshness
+  value: 24
+  unit: hours

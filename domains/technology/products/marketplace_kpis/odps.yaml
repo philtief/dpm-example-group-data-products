@@ -1,0 +1,114 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: marketplace_kpis
+name: Marketplace KPIs
+version: 1.0.0
+status: active
+type: aggregate
+domain: E2
+tenant: GROUP
+description:
+  purpose: Weekly marketplace adoption, quality, contract health and access KPIs across BUs, regions and
+    domains.
+  usage: Group Data Office reporting and the Marketplace KPIs home screen. Definitions live in the output
+    port contract.
+  limitations: Time to access uses sample values until access management approval timestamps are connected.
+team:
+  name: group_data_office
+  members:
+  - username: group_data_office_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#group-data-office'
+  url: https://chat.example/channels/group-data-office
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: marketplace_kpis
+  name: Marketplace KPIs
+  type: metricViews
+  version: 1.0.0
+  contractId: marketplace_kpis-marketplace_kpis
+  customProperties:
+  - property: portKind
+    value: metric_view
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: global_it.marketplace_kpis.marketplace_kpis
+    vendor: data-marketplace
+  - property: securable
+    value: global_it.marketplace_kpis.marketplace_kpis
+    vendor: data-marketplace
+  - property: suffix
+    value: k1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  inputContracts:
+  - id: claims_notification_group-notifications
+    version: 1.0.0
+  - id: technology_harmonized_group-data
+    version: 1.0.0
+  - id: contracts_harmonized_group-data
+    version: 1.0.0
+- id: kpi_history
+  name: KPI history
+  type: tables
+  version: 1.0.0
+  contractId: marketplace_kpis-kpi_history
+  customProperties:
+  - property: portKind
+    value: table
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: global_it.marketplace_kpis.kpi_history
+    vendor: data-marketplace
+  - property: securable
+    value: global_it.marketplace_kpis.kpi_history
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  inputContracts:
+  - id: claims_notification_group-notifications
+    version: 1.0.0
+  - id: technology_harmonized_group-data
+    version: 1.0.0
+  - id: contracts_harmonized_group-data
+    version: 1.0.0
+inputPorts:
+- name: claims_notification_group
+  version: 1.0.0
+  contractId: claims_notification_group-notifications
+- name: technology_harmonized_group
+  version: 1.0.0
+  contractId: technology_harmonized_group-data
+- name: contracts_harmonized_group
+  version: 1.0.0
+  contractId: contracts_harmonized_group-data
+customProperties:
+- property: runAs
+  value: sp_marketplace_kpis
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - all_account_users
+  vendor: data-marketplace

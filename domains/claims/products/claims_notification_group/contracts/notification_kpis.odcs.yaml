@@ -1,0 +1,165 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: claims_notification_group-notification_kpis
+version: 1.0.0
+status: active
+name: Notification KPIs
+description:
+  usage: Aggregated non-personal KPIs approved for internal reporting and registered external partner
+    feeds under outbound terms.
+team:
+  name: global_claims_domain_owners
+servers:
+- server: prod
+  type: databricks
+  catalog: dpm_examples
+  schema: claims_notification_group
+  environment: prod
+schema:
+- name: notification_kpis
+  properties:
+  - name: notification_count
+    logicalType: integer
+    description: Number of validated claim notifications.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0030/v1
+      description: Validated notification count
+    - type: glossary
+      url: glossary://term/BU-A-CLM-0060/v1
+      description: Motor FNOL count
+    semanticType: measure
+    transformLogic: COUNT(*)
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: notification_count must not be null.
+  - name: median_lead_time_hours
+    logicalType: number
+    description: Median hours from incident to notification.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0031/v1
+      description: Median notification lead time
+    - type: glossary
+      url: glossary://term/BU-A-CLM-0061/v1
+      description: Median FNOL delay
+    semanticType: measure
+    transformLogic: MEDIAN(lead_time_hours)
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: median_lead_time_hours must not be null.
+  - name: share_digital_channel
+    logicalType: number
+    description: Share of notifications received through digital channels.
+    classification: internal
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0032/v1
+      description: Digital channel share
+    - type: glossary
+      url: glossary://term/BU-A-CLM-0062/v1
+      description: Digital intake share
+    semanticType: measure
+    transformLogic: AVG(CASE WHEN channel = 'Digital' THEN 1 ELSE 0 END)
+  - name: notification_date
+    logicalType: date
+    description: Date the notification was received.
+    classification: internal
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0016/v1
+      description: Claim notification date
+    - type: glossary
+      url: glossary://term/BU-A-CLM-0046/v1
+      description: FNOL date
+    semanticType: dimension
+    transformLogic: DATE(notification_timestamp)
+  - name: channel
+    logicalType: string
+    description: First notification channel.
+    classification: internal
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0021/v1
+      description: First contact channel
+    - type: glossary
+      url: glossary://term/BU-A-CLM-0051/v1
+      description: Intake channel
+    semanticType: dimension
+    transformLogic: channel
+  - name: line_of_business
+    logicalType: string
+    description: Insurance line associated with the policy.
+    classification: internal
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-PRD-0004/v1
+      description: Line of business
+    - type: glossary
+      url: glossary://term/BU-A-PRD-0010/v1
+      description: Motor sub-line
+    semanticType: dimension
+    transformLogic: line_of_business
+  quality:
+  - id: accuracy
+    dimension: accuracy
+    type: sql
+    description: Notification counts must be non-negative.
+    query: SELECT COUNT(*) FROM notification_kpis WHERE notification_count < 0
+    mustBe: 0
+  - id: completeness
+    dimension: completeness
+    type: library
+    metric: nullValues
+    mustBe: 0
+    description: Required KPI dimensions and measures must not be null.
+  - id: conformity
+    dimension: conformity
+    type: sql
+    description: Channel values must belong to the approved code list.
+    query: SELECT COUNT(*) FROM notification_kpis WHERE channel NOT IN ('Digital','Broker','Contact centre','Other')
+    mustBe: 0
+  - id: consistency
+    dimension: consistency
+    type: sql
+    description: Digital channel share must be between 0 and 1.
+    query: SELECT COUNT(*) FROM notification_kpis WHERE share_digital_channel < 0 OR share_digital_channel
+      > 1
+    mustBe: 0
+  - id: coverage
+    dimension: coverage
+    type: library
+    metric: rowCount
+    mustBeGreaterThan: 0
+    description: Daily KPI snapshot must contain at least one row.
+  - id: timeliness
+    dimension: timeliness
+    type: sql
+    description: Latest notification date must be within 1 day.
+    query: SELECT DATEDIFF(CURRENT_DATE(), MAX(notification_date)) FROM notification_kpis
+    mustBeLessThan: 2
+  - id: uniqueness
+    dimension: uniqueness
+    type: library
+    metric: duplicateValues
+    mustBe: 0
+    description: Dimension grain must be unique per snapshot.
+slaProperties:
+- property: freshness
+  value: 24
+  unit: hours
+- property: availability
+  value: 99.5
+  unit: percent
+- property: support
+  value: Weekdays 08:00–18:00 UTC

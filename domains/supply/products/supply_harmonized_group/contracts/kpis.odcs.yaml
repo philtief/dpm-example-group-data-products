@@ -1,0 +1,59 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: supply_harmonized_group-kpis
+version: 1.0.0
+status: active
+name: KPIs
+description:
+  usage: Approved internal use.
+team:
+  name: global_supply_domain_owners
+servers:
+- server: prod
+  type: databricks
+  catalog: dpm_examples
+  schema: supply_harmonized_group
+  environment: prod
+schema:
+- name: data
+  properties:
+  - name: channel
+    logicalType: string
+    description: Channel.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0021/v1
+    semanticType: dimension
+    transformLogic: channel
+  - name: notification_count
+    logicalType: number
+    description: Notification count.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0030/v1
+    semanticType: measure
+    transformLogic: COUNT(*)
+  - name: bu_code
+    logicalType: string
+    description: Bu code.
+    classification: internal
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-003/v1
+    semanticType: dimension
+    transformLogic: bu_code
+  quality:
+  - id: completeness
+    dimension: completeness
+    description: Required fields present.
+    type: library
+    metric: nullValues
+    mustBe: 0
+slaProperties:
+- property: freshness
+  value: 24
+  unit: hours

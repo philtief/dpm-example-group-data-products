@@ -1,0 +1,192 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: claims_notification_group-notifications
+version: 1.0.0
+status: active
+name: Notifications
+description:
+  usage: Use for approved insurance analysis only.
+  limitations: Keep restricted attributes inside the authorised BU. Do not re-identify individuals or
+    redistribute data outside the approved reader groups.
+team:
+  name: global_claims_domain_owners
+servers:
+- server: prod
+  type: databricks
+  catalog: dpm_examples
+  schema: claims_notification_group
+  environment: prod
+schema:
+- name: notifications
+  properties:
+  - name: notification_id
+    logicalType: string
+    description: Unique identifier of the claim notification.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0012/v3
+      description: Claim notification identifier
+    - type: glossary
+      url: glossary://term/BU-A-CLM-0042/v1
+      description: Motor FNOL reference
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: notification_id must not be null.
+  - name: policy_id
+    logicalType: string
+    description: Policy identifier in Policy master.
+    classification: confidential
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-POL-0001/v1
+      description: Insurance policy identifier
+    - type: glossary
+      url: glossary://term/BU-A-POL-0014/v1
+      description: Motor policy number
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: policy_id must not be null.
+  - name: notification_timestamp
+    logicalType: timestamp
+    description: Time the notification was first received.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0015/v1
+      description: Claim notification timestamp
+    - type: glossary
+      url: glossary://term/BU-A-CLM-0045/v1
+      description: FNOL receipt timestamp
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: notification_timestamp must not be null.
+  - name: incident_date
+    logicalType: date
+    description: Date of the insured incident.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0018/v1
+      description: Insured incident date
+    - type: glossary
+      url: glossary://term/BU-A-CLM-0048/v1
+      description: Loss date
+    quality:
+    - dimension: consistency
+      type: sql
+      description: Incident date must not be after notification date.
+      query: SELECT COUNT(*) FROM notifications WHERE incident_date > CAST(notification_timestamp AS DATE)
+      mustBe: 0
+  - name: channel
+    logicalType: string
+    description: First notification channel.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0021/v1
+      description: First contact channel
+    - type: glossary
+      url: glossary://term/BU-A-CLM-0051/v1
+      description: Intake channel
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: channel must not be null.
+  - name: line_of_business
+    logicalType: string
+    description: Insurance line associated with the policy.
+    classification: internal
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-PRD-0004/v1
+      description: Line of business
+    - type: glossary
+      url: glossary://term/BU-A-PRD-0010/v1
+      description: Motor sub-line
+  - name: lead_time_hours
+    logicalType: number
+    description: Hours from incident to first notification.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0024/v1
+      description: Notification lead time
+    - type: glossary
+      url: glossary://term/BU-A-CLM-0054/v1
+      description: FNOL delay hours
+    quality:
+    - dimension: accuracy
+      type: sql
+      description: Lead time hours must be non-negative.
+      query: SELECT COUNT(*) FROM notifications WHERE lead_time_hours < 0
+      mustBe: 0
+  quality:
+  - id: accuracy
+    dimension: accuracy
+    type: sql
+    description: Lead time hours must be non-negative across published notifications.
+    query: SELECT COUNT(*) FROM notifications WHERE lead_time_hours < 0
+    mustBe: 0
+  - id: completeness
+    dimension: completeness
+    type: library
+    metric: nullValues
+    mustBe: 0
+    description: Required identifier and timestamp columns must not be null.
+  - id: conformity
+    dimension: conformity
+    type: sql
+    description: Channel values must belong to the approved code list.
+    query: SELECT COUNT(*) FROM notifications WHERE channel NOT IN ('Digital','Broker','Contact centre','Other')
+    mustBe: 0
+  - id: consistency
+    dimension: consistency
+    type: sql
+    description: Incident date must not be after notification date.
+    query: SELECT COUNT(*) FROM notifications WHERE incident_date > CAST(notification_timestamp AS DATE)
+    mustBe: 0
+  - id: coverage
+    dimension: coverage
+    type: library
+    metric: rowCount
+    mustBeGreaterThan: 0
+    description: Daily notification batch must contain at least one row.
+  - id: timeliness
+    dimension: timeliness
+    type: sql
+    description: Hours since latest notification timestamp must stay within SLA.
+    query: SELECT TIMESTAMPDIFF(HOUR, MAX(notification_timestamp), CURRENT_TIMESTAMP()) FROM notifications
+    mustBeLessThan: 24
+  - id: uniqueness
+    dimension: uniqueness
+    type: library
+    metric: duplicateValues
+    mustBe: 0
+    description: notification_id must be unique.
+slaProperties:
+- property: freshness
+  value: 24
+  unit: hours
+- property: availability
+  value: 99.5
+  unit: percent
+- property: support
+  value: Weekdays 08:00–18:00 UTC

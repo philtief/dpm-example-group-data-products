@@ -1,0 +1,265 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: marketplace_kpis-marketplace_kpis
+version: 1.0.0
+status: active
+name: Marketplace KPIs
+description:
+  usage: Use for Group Data Office and BU marketplace governance reporting.
+team:
+  name: group_data_office
+servers:
+- server: prod
+  type: databricks
+  catalog: dpm_examples
+  schema: marketplace_kpis
+  environment: prod
+schema:
+- name: marketplace_kpis
+  properties:
+  - name: week
+    logicalType: date
+    description: ISO Monday starting the reporting week.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0001/v1
+      description: KPI reporting week start date
+    semanticType: dimension
+    transformLogic: week
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: week must not be null.
+  - name: bu
+    logicalType: string
+    description: Business unit code or GROUP.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0002/v1
+      description: KPI business unit code
+    semanticType: dimension
+    transformLogic: bu
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: bu must not be null.
+  - name: region
+    logicalType: string
+    description: Operating region (EU West or APAC).
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0003/v1
+      description: KPI operating region
+    semanticType: dimension
+    transformLogic: region
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: region must not be null.
+  - name: domain
+    logicalType: string
+    description: Domain hall code (A1-E2).
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0004/v1
+      description: KPI domain hall code
+    semanticType: dimension
+    transformLogic: domain
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: domain must not be null.
+  - name: products_listed
+    logicalType: number
+    description: Local products, global domain products and BU registry entries.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0005/v1
+      description: Listed data products count
+    semanticType: measure
+    transformLogic: COUNT(DISTINCT product_id)
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: products_listed must not be null.
+  - name: ports_under_contract
+    logicalType: number
+    description: Share of output ports whose ODCS contract validates.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0006/v1
+      description: Output ports under validated ODCS contract share
+    semanticType: measure
+    transformLogic: 100.0 * SUM(CASE WHEN contract_valid THEN 1 ELSE 0 END) / COUNT(port_id)
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: ports_under_contract must not be null.
+  - name: contract_tests_passing
+    logicalType: number
+    description: Share of contracts whose last test in the past seven days passed.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0007/v1
+      description: Contracts passing tests in past seven days share
+    semanticType: measure
+    transformLogic: 100.0 * SUM(CASE WHEN ci_passed_7d THEN 1 ELSE 0 END) / COUNT(contract_id)
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: contract_tests_passing must not be null.
+  - name: certified_products
+    logicalType: number
+    description: Share of active products with a certification.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0008/v1
+      description: Certified active products share
+    semanticType: measure
+    transformLogic: 100.0 * SUM(CASE WHEN certification != 'none' THEN 1 ELSE 0 END) / COUNT(active_product_id)
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: certified_products must not be null.
+  - name: sla_met
+    logicalType: number
+    description: Share of SLA runs met in the week.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0009/v1
+      description: Weekly SLA runs met share
+    semanticType: measure
+    transformLogic: 100.0 * SUM(sla_runs_met) / SUM(sla_runs_total)
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: sla_met must not be null.
+  - name: reuse
+    logicalType: number
+    description: Share of active products read by reader groups from two or more BUs.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0010/v1
+      description: Cross-BU reused active products share
+    semanticType: measure
+    transformLogic: 100.0 * SUM(CASE WHEN reader_bu_count >= 2 THEN 1 ELSE 0 END) / COUNT(active_product_id)
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: reuse must not be null.
+  - name: searches_without_result
+    logicalType: number
+    description: Count of zero-result searches per week from the app's search log.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0011/v1
+      description: Weekly zero-result searches count
+    semanticType: measure
+    transformLogic: SUM(zero_result_searches)
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: searches_without_result must not be null.
+  - name: time_to_access
+    logicalType: number
+    description: Median days from request to approval. Needs the access management system data; sample
+      values.
+    classification: internal
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-KPI-0012/v1
+      description: Median access request approval time in days
+    semanticType: measure
+    transformLogic: PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY approval_days)
+  quality:
+  - id: accuracy
+    dimension: accuracy
+    type: sql
+    description: Listed product counts must be non-negative.
+    query: SELECT COUNT(*) FROM marketplace_kpis WHERE products_listed < 0
+    mustBe: 0
+  - id: completeness
+    dimension: completeness
+    type: library
+    metric: nullValues
+    mustBe: 0
+    description: Required KPI dimensions and measures must not be null.
+  - id: conformity
+    dimension: conformity
+    type: sql
+    description: Region codes must belong to approved marketplace regions.
+    query: SELECT COUNT(*) FROM marketplace_kpis WHERE region NOT IN ('EU West','APAC','GROUP')
+    mustBe: 0
+  - id: consistency
+    dimension: consistency
+    type: sql
+    description: Share measures must stay between 0 and 100 percent.
+    query: SELECT COUNT(*) FROM marketplace_kpis WHERE certified_products < 0 OR certified_products >
+      100 OR reuse < 0 OR reuse > 100
+    mustBe: 0
+  - id: coverage
+    dimension: coverage
+    type: library
+    metric: rowCount
+    mustBeGreaterThan: 0
+    description: Weekly KPI snapshot must contain at least one row.
+  - id: timeliness
+    dimension: timeliness
+    type: sql
+    description: Latest KPI week must be within seven days.
+    query: SELECT DATEDIFF(CURRENT_DATE(), MAX(week)) FROM marketplace_kpis
+    mustBeLessThan: 8
+  - id: uniqueness
+    dimension: uniqueness
+    type: library
+    metric: duplicateValues
+    mustBe: 0
+    description: Week, BU and domain grain must be unique.
+slaProperties:
+- property: freshness
+  value: 24
+  unit: hours

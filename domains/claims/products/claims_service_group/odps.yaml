@@ -1,0 +1,234 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: claims_service_group
+name: Claims, group service
+version: 1.0.0
+status: active
+type: consumerAligned
+domain: C1
+tenant: GROUP
+description:
+  purpose: Harmonized claims assets owned by the global domain.
+  usage: Group reporting across the contracted BU contributions.
+  limitations: Missing and late BU deliveries remain visible. Invented sample data.
+team:
+  name: global_claims_domain_owners
+  members:
+  - username: global_claims_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#global-claims'
+  url: https://chat.example/channels/global-claims
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Claims service view
+  type: views
+  version: 1.0.0
+  contractId: claims_service_group-data
+  customProperties:
+  - property: portKind
+    value: view
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: global_claims.claims_service_group.data
+    vendor: data-marketplace
+  - property: securable
+    value: global_claims.claims_service_group.data
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  inputContracts:
+  - id: claims_service_group-bu-i-part
+    version: 1.0.0
+  - id: claims_service_group-bu-j-part
+    version: 1.0.0
+  - id: claims_service_group-bu-k-part
+    version: 1.0.0
+  - id: claims_service_group-bu-l-part
+    version: 1.0.0
+  - id: claims_service_group-bu-a-part
+    version: 1.0.0
+  - id: claims_service_group-bu-b-part
+    version: 1.0.0
+  - id: claims_service_group-bu-c-part
+    version: 1.0.0
+- id: claims_mcp
+  name: Claims service MCP
+  type: mcpServices
+  version: 1.0.0
+  contractId: claims_service_group-claims_mcp
+  customProperties:
+  - property: portKind
+    value: mcp_service
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: global_claims.claims_service_group.claims_mcp
+    vendor: data-marketplace
+  - property: securable
+    value: global_claims.claims_service_group.claims_mcp
+    vendor: data-marketplace
+  - property: suffix
+    value: m1
+    vendor: data-marketplace
+  - property: requestMode
+    value: external
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  - property: requestUrl
+    value: https://access.example/request?object={catalog.schema.object}
+    vendor: data-marketplace
+  inputContracts:
+  - id: claims_service_group-bu-i-part
+    version: 1.0.0
+  - id: claims_service_group-bu-j-part
+    version: 1.0.0
+  - id: claims_service_group-bu-k-part
+    version: 1.0.0
+  - id: claims_service_group-bu-l-part
+    version: 1.0.0
+  - id: claims_service_group-bu-a-part
+    version: 1.0.0
+  - id: claims_service_group-bu-b-part
+    version: 1.0.0
+  - id: claims_service_group-bu-c-part
+    version: 1.0.0
+- id: partner_share
+  name: Cross-region partner share
+  type: shares
+  version: 1.0.0
+  contractId: claims_service_group-partner_share
+  customProperties:
+  - property: portKind
+    value: share
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: global_claims.claims_service_group.partner_share
+    vendor: data-marketplace
+  - property: securable
+    value: global_claims.claims_service_group.partner_share
+    vendor: data-marketplace
+  - property: suffix
+    value: s1
+    vendor: data-marketplace
+  - property: requestMode
+    value: disabled
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  - property: shareRegions
+    value:
+    - APAC
+    vendor: data-marketplace
+  - property: requestNote
+    value: Shares are set up by the global hub after approval of a cross-region request.
+    vendor: data-marketplace
+  inputContracts:
+  - id: claims_service_group-bu-i-part
+    version: 1.0.0
+  - id: claims_service_group-bu-j-part
+    version: 1.0.0
+  - id: claims_service_group-bu-k-part
+    version: 1.0.0
+  - id: claims_service_group-bu-l-part
+    version: 1.0.0
+  - id: claims_service_group-bu-a-part
+    version: 1.0.0
+  - id: claims_service_group-bu-b-part
+    version: 1.0.0
+  - id: claims_service_group-bu-c-part
+    version: 1.0.0
+- id: internal_health
+  name: Internal support diagnostics
+  type: functions
+  version: 1.0.0
+  contractId: claims_service_group-internal_health
+  customProperties:
+  - property: portKind
+    value: function
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: global_claims.claims_service_group.internal_health
+    vendor: data-marketplace
+  - property: securable
+    value: global_claims.claims_service_group.internal_health
+    vendor: data-marketplace
+  - property: suffix
+    value: f1
+    vendor: data-marketplace
+  - property: requestMode
+    value: hidden
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  inputContracts:
+  - id: claims_service_group-bu-i-part
+    version: 1.0.0
+  - id: claims_service_group-bu-j-part
+    version: 1.0.0
+  - id: claims_service_group-bu-k-part
+    version: 1.0.0
+  - id: claims_service_group-bu-l-part
+    version: 1.0.0
+  - id: claims_service_group-bu-a-part
+    version: 1.0.0
+  - id: claims_service_group-bu-b-part
+    version: 1.0.0
+  - id: claims_service_group-bu-c-part
+    version: 1.0.0
+inputPorts:
+- name: market_segments
+  version: 1.0.0
+  contractId: claims_service_group-bu-i-part
+- name: assistance_requests
+  version: 1.0.0
+  contractId: claims_service_group-bu-j-part
+- name: digital_conversion
+  version: 1.0.0
+  contractId: claims_service_group-bu-k-part
+- name: claims_closure_events
+  version: 1.0.0
+  contractId: claims_service_group-bu-l-part
+- name: motor_claims_notification
+  version: 1.0.0
+  contractId: claims_service_group-bu-a-part
+- name: assistance_outcomes
+  version: 1.0.0
+  contractId: claims_service_group-bu-b-part
+- name: customer_360_marketing
+  version: 1.0.0
+  contractId: claims_service_group-bu-c-part
+customProperties:
+- property: runAs
+  value: sp_claims_service_group
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - all_account_users
+  vendor: data-marketplace
