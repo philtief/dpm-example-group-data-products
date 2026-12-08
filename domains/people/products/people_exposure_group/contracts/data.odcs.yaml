@@ -1,6 +1,6 @@
 apiVersion: v3.2.0
 kind: DataContract
-id: people_exposure_group-data
+id: group_people_exposure_group-data
 version: 1.0.0
 status: active
 name: Data

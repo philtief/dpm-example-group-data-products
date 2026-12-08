@@ -2,15 +2,18 @@ repositories:
 - id: dpm-example-bu-a-data-products
   github: philtief/dpm-example-bu-a-data-products
   bu: BU-A
+  id_prefix: bu_a_
   visibility: public
   default_branch: main
 - id: dpm-example-bu-b-data-products
   github: philtief/dpm-example-bu-b-data-products
   bu: BU-B
+  id_prefix: bu_b_
   visibility: public
   default_branch: main
 - id: dpm-example-group-data-products
   github: philtief/dpm-example-group-data-products
   bu: GROUP
+  id_prefix: group_
   visibility: public
   default_branch: main

@@ -1,6 +1,6 @@
 apiVersion: v1.1.0
 kind: DataProduct
-id: claims_performance_group
+id: group_claims_performance_group
 name: Claims, group performance
 version: 1.0.0
 status: active
@@ -28,7 +28,7 @@ outputPorts:
   name: Data
   type: views
   version: 1.0.0
-  contractId: claims_performance_group-data
+  contractId: group_claims_performance_group-data
   customProperties:
   - property: portKind
     value: view
@@ -72,7 +72,7 @@ outputPorts:
   name: KPIs
   type: metricViews
   version: 1.0.0
-  contractId: claims_performance_group-kpis
+  contractId: group_claims_performance_group-kpis
   customProperties:
   - property: portKind
     value: metric_view
@@ -125,10 +125,10 @@ inputPorts:
 - name: claims_closure_events
   version: 1.0.0
   contractId: claims_performance_group-bu-l-part
-- name: motor_claims_notification
+- name: bu_a_motor_claims_notification
   version: 1.0.0
   contractId: claims_performance_group-bu-a-part
-- name: assistance_outcomes
+- name: bu_b_assistance_outcomes
   version: 1.0.0
   contractId: claims_performance_group-bu-b-part
 - name: customer_360_marketing

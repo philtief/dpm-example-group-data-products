@@ -1,6 +1,6 @@
 apiVersion: v3.2.0
 kind: DataContract
-id: marketing_insights_group-kpis
+id: group_marketing_insights_group-kpis
 version: 1.0.0
 status: active
 name: KPIs

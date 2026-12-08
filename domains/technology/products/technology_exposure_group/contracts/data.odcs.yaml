@@ -1,6 +1,6 @@
 apiVersion: v3.2.0
 kind: DataContract
-id: technology_exposure_group-data
+id: group_technology_exposure_group-data
 version: 1.0.0
 status: active
 name: Data

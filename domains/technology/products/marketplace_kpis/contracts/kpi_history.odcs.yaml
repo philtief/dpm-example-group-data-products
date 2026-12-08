@@ -1,6 +1,6 @@
 apiVersion: v3.2.0
 kind: DataContract
-id: marketplace_kpis-kpi_history
+id: group_marketplace_kpis-kpi_history
 version: 1.0.0
 status: active
 name: KPI history

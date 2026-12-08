@@ -32,7 +32,7 @@ and feeds [`domains/claims/global_claims_notification_group`](https://github.com
 ## Contract CI
 
 Pull requests and pushes to `main` run `.github/workflows/ci.yml`, which calls the group's
-[reusable workflow](.github/workflows/contract-ci.yml). Its four jobs use [checks/run_ci.py](checks/run_ci.py):
+[reusable workflow](.github/workflows/contract-ci.yml). Its five jobs use [checks/run_ci.py](checks/run_ci.py):
 
 | Check | What it checks |
 | --- | --- |
@@ -40,6 +40,7 @@ Pull requests and pushes to `main` run `.github/workflows/ci.yml`, which calls t
 | `lint` | Changed contracts with Data Contract CLI 1.2.11. |
 | `breaking` | Contract changes against the base commit, including removed columns. |
 | `conformance` | Business unit parts against the group's required columns, types and quality rules. |
+| `product-ids` | Globally unique product and output-port contract IDs using each repository's `id_prefix` from `repositories.yaml` (`bu_a_`, `bu_b_`, `group_`). |
 
 The workflow checks out the group's `checks/` and `part-contracts/` at `.contract-ci`.
 Contract tests against data run in the registry's Databricks job; GitHub-hosted CI checks the files.

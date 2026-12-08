@@ -1,6 +1,6 @@
 apiVersion: v1.1.0
 kind: DataProduct
-id: marketing_service_group
+id: group_marketing_service_group
 name: Marketing, group service
 version: 1.0.0
 status: active
@@ -28,7 +28,7 @@ outputPorts:
   name: Data
   type: views
   version: 1.0.0
-  contractId: marketing_service_group-data
+  contractId: group_marketing_service_group-data
   customProperties:
   - property: portKind
     value: view
@@ -70,7 +70,7 @@ outputPorts:
   name: KPIs
   type: metricViews
   version: 1.0.0
-  contractId: marketing_service_group-kpis
+  contractId: group_marketing_service_group-kpis
   customProperties:
   - property: portKind
     value: metric_view
@@ -109,7 +109,7 @@ outputPorts:
   - id: marketing_service_group-bu-h-part
     version: 1.0.0
 inputPorts:
-- name: broker_portfolio
+- name: bu_b_broker_portfolio
   version: 1.0.0
   contractId: marketing_service_group-bu-b-part
 - name: customer_360_marketing

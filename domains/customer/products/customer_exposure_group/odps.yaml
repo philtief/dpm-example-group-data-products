@@ -1,6 +1,6 @@
 apiVersion: v1.1.0
 kind: DataProduct
-id: customer_exposure_group
+id: group_customer_exposure_group
 name: Customer, group exposure
 version: 1.0.0
 status: active
@@ -28,7 +28,7 @@ outputPorts:
   name: Data
   type: views
   version: 1.0.0
-  contractId: customer_exposure_group-data
+  contractId: group_customer_exposure_group-data
   customProperties:
   - property: portKind
     value: view
@@ -72,7 +72,7 @@ outputPorts:
   name: KPIs
   type: metricViews
   version: 1.0.0
-  contractId: customer_exposure_group-kpis
+  contractId: group_customer_exposure_group-kpis
   customProperties:
   - property: portKind
     value: metric_view
@@ -113,10 +113,10 @@ outputPorts:
   - id: customer_exposure_group-bu-h-part
     version: 1.0.0
 inputPorts:
-- name: brand_awareness
+- name: bu_a_brand_awareness
   version: 1.0.0
   contractId: customer_exposure_group-bu-a-part
-- name: assistance_outcomes
+- name: bu_b_assistance_outcomes
   version: 1.0.0
   contractId: customer_exposure_group-bu-b-part
 - name: customer_360_marketing

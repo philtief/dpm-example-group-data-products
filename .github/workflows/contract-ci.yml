@@ -143,3 +143,34 @@ jobs:
         BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
         GROUP_REF: ${{ inputs.group_ref }}
       run: python .contract-ci/checks/run_ci.py --check conformance --base "$BASE_REF" --group-path .contract-ci
+  product-ids:
+    name: product-ids
+    runs-on: ubuntu-24.04
+    steps:
+    - name: Check out caller
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Check out shared checks and repository index
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: philtief/dpm-example-group-data-products
+        ref: ${{ inputs.group_ref }}
+        path: .contract-ci
+        sparse-checkout: |
+          checks
+          repositories.yaml
+        sparse-checkout-cone-mode: false
+        token: ${{ secrets.GROUP_REPO_TOKEN || github.token }}
+        persist-credentials: false
+    - name: Set up Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      with:
+        python-version: 3.11.14
+    - name: Install checks
+      run: python -m pip install PyYAML==6.0.4 jsonschema==4.26.0
+    - name: Run product-ids
+      env:
+        GROUP_REF: ${{ inputs.group_ref }}
+      run: python .contract-ci/checks/run_ci.py --check product-ids --repo "${{ github.repository }}" --group-path .contract-ci
