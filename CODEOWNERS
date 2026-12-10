@@ -20,7 +20,7 @@
 /domains/risk/products/risk_service_group/ @philtief/global_risk_domain_owners @philtief/global_risk_stewards
 /domains/supply/products/supply_harmonized_group/ @philtief/global_supply_domain_owners @philtief/global_supply_stewards
 /domains/supply/products/supply_service_group/ @philtief/global_supply_domain_owners @philtief/global_supply_stewards
-/domains/technology/products/marketplace_kpis/ @philtief/group_data_office @philtief/group_data_office_stewards
+/domains/technology/products/marketplace_kpis/ @philtief/data_office @philtief/data_office_stewards
 /domains/technology/products/technology_exposure_group/ @philtief/global_technology_domain_owners @philtief/global_technology_stewards
 /domains/technology/products/technology_performance_group/ @philtief/global_technology_domain_owners @philtief/global_technology_stewards
 /listings/bu-a-brand_awareness.yaml @philtief/bu_a_a1_stewards @philtief/bu_a_brand_awareness_owners

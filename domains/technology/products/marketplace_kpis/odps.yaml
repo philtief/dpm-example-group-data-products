@@ -10,19 +10,19 @@ tenant: GROUP
 description:
   purpose: Weekly marketplace adoption, quality, contract health and access KPIs across BUs, regions and
     domains.
-  usage: Group Data Office reporting and the Marketplace KPIs home screen. Definitions live in the output
+  usage: Data Office reporting and the Marketplace KPIs home screen. Definitions live in the output
     port contract.
   limitations: Time to access uses sample values until access management approval timestamps are connected.
 team:
-  name: group_data_office
+  name: data_office
   members:
-  - username: group_data_office_stewards
+  - username: data_office_stewards
     role: steward
   - username: platform_operations
     role: platformOwner
 support:
-- channel: '#group-data-office'
-  url: https://chat.example/channels/group-data-office
+- channel: '#data-office'
+  url: https://chat.example/channels/data-office
   tool: teams
   scope: interactive
 outputPorts:

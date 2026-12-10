@@ -5,9 +5,9 @@ version: 1.0.0
 status: active
 name: Marketplace KPIs
 description:
-  usage: Use for Group Data Office and BU marketplace governance reporting.
+  usage: Use for Data Office and BU marketplace governance reporting.
 team:
-  name: group_data_office
+  name: data_office
 servers:
 - server: prod
   type: databricks

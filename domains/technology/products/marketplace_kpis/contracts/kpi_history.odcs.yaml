@@ -7,7 +7,7 @@ name: KPI history
 description:
   usage: Use for weekly marketplace KPI trend and audit reporting.
 team:
-  name: group_data_office
+  name: data_office
 servers:
 - server: prod
   type: databricks
